@@ -13,5 +13,6 @@ export class App {
     { path: '/swipe', label: '2. Swipe' },
     { path: '/cdk', label: '3. CDK' },
     { path: '/material', label: '4. Material' },
+    { path: '/airbnb', label: '5. Airbnb' },
   ];
 }

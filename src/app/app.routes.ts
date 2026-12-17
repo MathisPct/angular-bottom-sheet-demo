@@ -27,5 +27,10 @@ export const routes: Routes = [
     title: '4. MatBottomSheet',
     loadComponent: () => import('./pages/4-material/material-sheet-page'),
   },
+  {
+    path: 'airbnb',
+    title: '5. Sheet à la Airbnb',
+    loadComponent: () => import('./pages/5-airbnb/airbnb-sheet-page'),
+  },
   { path: '**', redirectTo: 'natif' },
 ];
