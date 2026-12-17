@@ -1,5 +1,8 @@
 # Bottom sheet plein écran avec Angular : 4 approches
 
+**Démo en ligne : https://mathispct.github.io/angular-bottom-sheet-demo/** (à ouvrir sur un
+téléphone pour tester le swipe).
+
 Angular 22, composants standalone, zoneless. Chaque approche est sur sa propre route
 (chargée en lazy-loading) :
 
@@ -21,6 +24,12 @@ npm install
 npm start            # http://localhost:4200
 npm start -- --host 0.0.0.0   # pour tester le swipe depuis un téléphone sur le même réseau
 ```
+
+## Déploiement
+
+Chaque push sur `main` construit l'app et la publie sur GitHub Pages
+(`.github/workflows/deploy-pages.yml`). Le `index.html` est aussi copié en `404.html` pour que
+les liens directs vers une route (`/swipe`, `/cdk`…) fonctionnent.
 
 ## Poids ajouté au bundle (build de production)
 
