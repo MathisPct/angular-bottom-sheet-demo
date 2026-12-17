@@ -32,5 +32,10 @@ export const routes: Routes = [
     title: '5. Sheet à la Airbnb',
     loadComponent: () => import('./pages/5-airbnb/airbnb-sheet-page'),
   },
+  {
+    path: 'airbnb-css',
+    title: '6. Airbnb en CSS',
+    loadComponent: () => import('./pages/6-airbnb-css/airbnb-css-sheet-page'),
+  },
   { path: '**', redirectTo: 'natif' },
 ];

@@ -14,5 +14,6 @@ export class App {
     { path: '/cdk', label: '3. CDK' },
     { path: '/material', label: '4. Material' },
     { path: '/airbnb', label: '5. Airbnb' },
+    { path: '/airbnb-css', label: '6. Airbnb CSS' },
   ];
 }
