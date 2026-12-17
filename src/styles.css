@@ -1,0 +1,101 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: #111827;
+  background: #f3f4f6;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+}
+
+/* Bloque le scroll de la page derrière une <dialog> native ouverte (routes 1 et 2).
+   Le CDK et Material gèrent ça eux-mêmes via leur "BlockScrollStrategy". */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Bouton principal, utilisé sur toutes les pages */
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #4f46e5;
+  cursor: pointer;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Habillage commun des bottom sheets (purement cosmétique).
+   Ce qui est propre à chaque solution (position, animation, gestes)
+   est dans le composant de la route correspondante.
+   ------------------------------------------------------------------ */
+.sheet-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1rem 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sheet-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* Petite barre "poignée" en haut de la sheet */
+.sheet-grabber {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  width: 2.5rem;
+  height: 0.3rem;
+  margin-left: -1.25rem;
+  border-radius: 999px;
+  background: #d1d5db;
+}
+
+.sheet-close {
+  appearance: none;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #374151;
+  background: #f3f4f6;
+  cursor: pointer;
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem calc(1rem + env(safe-area-inset-bottom));
+}
