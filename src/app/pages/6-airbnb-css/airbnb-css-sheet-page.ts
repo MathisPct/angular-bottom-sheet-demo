@@ -27,9 +27,10 @@ import { FakeMap } from '../../shared/fake-map';
     <app-fake-map />
 
     <div #scroller class="scroller">
-      <!-- Les crans "repliée" et "à moitié". Le cran "en grand" est le haut de la sheet. -->
-      <span class="snap snap-collapsed"></span>
-      <span class="snap snap-half"></span>
+      <!-- Deux blocs vides qui poussent la sheet vers le bas. Chaque cran est le haut d'un
+           bloc : scroll à 0 = repliée, haut du 2e bloc = à moitié, haut de la sheet = en grand. -->
+      <div class="snap"></div>
+      <div class="snap"></div>
 
       <section #sheet class="sheet" aria-label="30 logements">
         <button type="button" class="handle" (click)="toggle()">
@@ -56,21 +57,16 @@ import { FakeMap } from '../../shared/fake-map';
       pointer-events: none;
     }
 
+    /* Les 2 blocs font 100dvh - --peek au total : repliée, seul --peek dépasse en bas */
     .snap {
-      position: absolute;
-      height: 1px;
+      height: 50dvh;
       scroll-snap-align: start;
     }
-    .snap-collapsed {
-      top: 0;
-    }
-    .snap-half {
-      top: calc(50dvh - var(--peek));
+    .snap:first-child {
+      height: calc(50dvh - var(--peek));
     }
 
     .sheet {
-      /* Repliée (scroll à 0), seule la hauteur --peek dépasse en bas de l'écran */
-      margin-top: calc(100dvh - var(--peek));
       min-height: 100dvh;
       scroll-snap-align: start;
       pointer-events: auto;
